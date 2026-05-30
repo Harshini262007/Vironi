@@ -1,0 +1,289 @@
+/* ============================================================
+   VIRONI: ANTIGRAVITY ARENA — GAME STYLES
+   ============================================================ */
+
+/* ---------- Game Container ---------- */
+.game-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-canvas-container {
+  position: relative;
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.15), 0 0 80px rgba(155, 89, 182, 0.08);
+}
+
+#game-canvas {
+  display: block;
+  background: #050510;
+  cursor: crosshair;
+  image-rendering: auto;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+/* ---------- Game HUD ---------- */
+.game-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-left, .hud-right, .hud-center {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hud-center {
+  align-items: center;
+}
+
+.hud-label {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--neon-turquoise);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+.hud-score {
+  font-size: 2rem;
+  color: var(--neon-gold);
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Health Bar */
+.health-bar-container {
+  width: 150px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.health-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-turquoise));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+}
+
+.health-bar.low {
+  background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink));
+  box-shadow: 0 0 8px rgba(255, 0, 110, 0.4);
+}
+
+/* Lives */
+.hud-lives {
+  display: flex;
+  gap: 4px;
+}
+
+.life-icon {
+  width: 18px;
+  height: 18px;
+  background: var(--neon-turquoise);
+  clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 50% 75%, 20% 100%, 0% 35%);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.life-icon.lost {
+  opacity: 0.15;
+}
+
+/* Power-up indicators */
+.hud-powerups {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.powerup-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.powerup-indicator.active {
+  animation: pulse-neon 1s ease infinite;
+}
+
+.powerup-indicator .pu-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.pu-speed { background: var(--neon-orange); box-shadow: 0 0 6px var(--neon-orange); }
+.pu-shield { background: var(--neon-turquoise); box-shadow: 0 0 6px var(--neon-turquoise); }
+.pu-gravity { background: var(--neon-purple); box-shadow: 0 0 6px var(--neon-purple); }
+
+.powerup-timer {
+  width: 40px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.powerup-timer-fill {
+  height: 100%;
+  background: var(--neon-turquoise);
+  transition: width 0.1s linear;
+}
+
+/* ---------- Game Menu Overlay ---------- */
+.game-menu-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 16, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+.game-menu-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--neon-turquoise), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-md);
+}
+
+.game-menu-subtitle {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-xl);
+}
+
+.game-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.game-menu-stats {
+  margin-top: var(--space-xl);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  text-align: center;
+}
+
+.game-menu-stats .stat-value {
+  font-size: 1.6rem;
+}
+
+/* ---------- Game Over Screen ---------- */
+.game-over-title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--neon-pink);
+  text-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+  animation: glitch 0.5s ease;
+  margin-bottom: var(--space-sm);
+}
+
+.game-final-score {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--neon-gold);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  margin-bottom: var(--space-xl);
+}
+
+/* ---------- Game Controls Help ---------- */
+.controls-help {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.control-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  margin: 0 2px;
+}
+
+/* ---------- Back to site button ---------- */
+.game-back-btn {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 30;
+  pointer-events: all;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border-dim);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-med);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.game-back-btn:hover {
+  color: var(--neon-turquoise);
+  border-color: var(--neon-turquoise);
+}
